@@ -141,14 +141,10 @@ function zip_missing(::Tuple{}, ::Tuple{})
     ()
 end
 function zip_missing(::Tuple{}, longer)
-    map(function (second_one)
-        (missing, second_one)
-    end, longer)
+    map(second_one -> (missing, second_one), longer)
 end
 function zip_missing(longer, ::Tuple{})
-    map(function (first_one)
-        (first_one, missing)
-    end, longer)
+    map(first_one -> (first_one, missing), longer)
 end
 function zip_missing(tuple1, tuple2)
     (first(tuple1), first(tuple2)), zip_missing(tail(tuple1), tail(tuple2))...
